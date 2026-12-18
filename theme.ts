@@ -4,7 +4,7 @@ export const colors = {
   card: '#ffffff',
   ink: '#1d1d1f',
   mute: '#6e6e73',
-  brand: '#ff9acc',
+  brand: '#8cabec',
   accent: '#ff214e',
   star: '#7c6a0d',
 };
