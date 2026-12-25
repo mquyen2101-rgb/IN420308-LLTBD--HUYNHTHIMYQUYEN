@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { colors, radius, space } from '../theme';
-import type { Cafe } from '../types';
+import type { CafeWithDistance } from '../types';
 
 interface CafeCardProps {
-  cafe: Cafe;
+  cafe: CafeWithDistance;
   liked: boolean;
   onToggleLike: () => void;
   onPress: () => void;
@@ -21,7 +21,10 @@ export default function CafeCard({ cafe, liked, onToggleLike, onPress, style }: 
 
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={1}>{cafe.name}</Text>
-        <Text style={styles.address} numberOfLines={1}>{cafe.address}</Text>
+        <Text style={styles.address} numberOfLines={1}>
+          {cafe.address}
+          {cafe.km != null ? ` · ${cafe.km.toFixed(1)} km` : ''}
+        </Text>
         <View style={styles.badge}>
           <Text style={styles.badgeText}>★ {cafe.rating}</Text>
         </View>
@@ -51,7 +54,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.brand,
   },
-  avatarText: { color: '#ffffff', fontSize: 24, fontWeight: '700' },
+  avatarText: { color: '#fff', fontSize: 24, fontWeight: '700' },
   info: { flex: 1, gap: 2 },
   name: { fontSize: 18, fontWeight: '600', color: colors.ink },
   address: { color: colors.mute },
@@ -61,7 +64,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 3,
     borderRadius: radius.pill,
-    backgroundColor: '#fff2da',
+    backgroundColor: '#fff4e0',
   },
   badgeText: { color: colors.star, fontWeight: '600', fontSize: 13 },
   heart: { fontSize: 28, color: colors.accent },
